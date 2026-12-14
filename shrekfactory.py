@@ -159,19 +159,83 @@ def fn_ahora_str():
 
 
 def fn_identificar_operario_str(datos_dict):
-    pass
+    """Pide el DNI del operario al arrancar.
+
+    Args:
+        datos_dict (dict): Datos del programa.
+
+    Returns:
+        str: DNI del operario.
+    """
+    while True:
+        dni_str = fn_pedir_texto_str("DNI del operario: ").upper()
+        if dni_str in datos_dict["trabajadores"]:
+            print("Bienvenido/a, ", datos_dict['trabajadores'][dni_str]['nombre'])
+            return dni_str
+        print("DNI no registrado")
 
 
 def fn_elegir_estacion_str(datos_dict):
-    pass
+    """Muestra las estaciones y pide una.
+
+        Args:
+            datos_dict (dict): Datos del programa.
+
+        Returns:
+            str: Id de la estacion elegida.
+
+        Raises:
+            ValueError: Si la estacion no existe.
+        """
+    filas_lst = []
+    for id_estacion_str, estacion_dict in datos_dict["estaciones"].items():
+        filas_lst.append([id_estacion_str, estacion_dict["nombre"], estacion_dict["estado_estacion"]])
+    print(tabulate(filas_lst, headers=["Id", "Estacion", "Estado"]))
+    id_estacion_str = fn_pedir_texto_str("Id de la estación: ")
+    if id_estacion_str not in datos_dict["estaciones"]:
+        raise ValueError("La estacion no existe")
+    return id_estacion_str
 
 
 def fn_unidades_defectuosas_set(datos_dict):
-    pass
+    """Obtiene las unidades que han fallado alguna prueba.
+
+    Args:
+        datos_dict (dict): Datos del programa.
+
+    Returns:
+        set: Codigos de las unidades defectuosas.
+    """
+    #la estructura de controles deberia ser asi:
+    #[
+    #    {"codigo": "AB1", "apto": False},
+    #    {"codigo": "CD1", "apto": True},
+    #    ...
+    #]
+    defectuosas_set = set()
+    for control_dict in datos_dict["controles"]:
+        if not control_dict["apto"]:
+            defectuosas_set.add(control_dict["codigo"])
+    return defectuosas_set
 
 
 def fn_filas_inventario_lst(datos_dict):
-    pass
+    """Prepara las filas del inventario para mostrarlas en una tabla.
+
+    Args:
+        datos_dict (dict): Datos del programa.
+
+    Returns:
+        list: Una lista por pieza con id, nombre, cantidades y aviso.
+    """
+    filas_lst = []
+    for id_pieza_str, pieza_dict in datos_dict["piezas"].items():
+        aviso_str = ""
+        if pieza_dict["cantidad_disponible"] < pieza_dict["cantidad_minima"]:
+            aviso_str = "PEDIR"
+        filas_lst.append([id_pieza_str, pieza_dict["nombre"], pieza_dict["cantidad_disponible"],
+                      pieza_dict["cantidad_defectuosa"], pieza_dict["cantidad_minima"], aviso_str])
+    return filas_lst
 
 
 #PIEZAS Y CALIDAD
