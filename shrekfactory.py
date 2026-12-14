@@ -1,0 +1,267 @@
+"""Programa de captación de datos en planta (ShrekFactory)."""
+
+import json
+from datetime import datetime
+from tabulate import tabulate
+
+ARCHIVO_str = "datos.json"
+ESTADOS_tpl = ("operativa", "precaria", "fuera de línea")
+
+
+#DATOS
+def fn_datos_iniciales_dict():
+    """Crea los datos de ejemplo del programa.
+
+    Returns:
+        dict: Trabajadores, piezas, estaciones, vehículos, preguntas y
+            listas vacías.
+    """
+    datos_dict = {
+        "trabajadores": {
+            "48372615A": {"nombre": "Álvaro", "apellidos": "Martín", "puesto": "Montador de chasis", "id_estacion": "1"},
+            "72918463B": {"nombre": "Lucía", "apellidos": "García", "puesto": "Mecánica", "id_estacion": "2"},
+            "39182746C": {"nombre": "Unai", "apellidos": "López", "puesto": "Montador de carrocería", "id_estacion": "3"},
+            "58293617D": {"nombre": "Nerea", "apellidos": "Ruiz", "puesto": "Pintora", "id_estacion": "4"},
+            "62847391E": {"nombre": "Ane", "apellidos": "Santos", "puesto": "Montadora de interiores", "id_estacion": "5"},
+            "17482936F": {"nombre": "Iker", "apellidos": "Molina", "puesto": "Montador de ruedas", "id_estacion": "6"},
+            "93826174G": {"nombre": "Marta", "apellidos": "Vega", "puesto": "Técnica de calidad", "id_estacion": "7"},
+            "29374618K": {"nombre": "Jon", "apellidos": "Iglesias", "puesto": "Supervisor de producción", "id_estacion": None},
+        },
+        "piezas": {
+            "1": {"nombre": "Chasis", "cantidad_disponible": 12, "cantidad_defectuosa": 1, "cantidad_minima": 3},
+            "2": {"nombre": "Motor V8", "cantidad_disponible": 4, "cantidad_defectuosa": 0, "cantidad_minima": 2},
+            "3": {"nombre": "Motor V12", "cantidad_disponible": 7, "cantidad_defectuosa": 1, "cantidad_minima": 2},
+            "4": {"nombre": "Motor V10", "cantidad_disponible": 3, "cantidad_defectuosa": 0, "cantidad_minima": 1},
+            "5": {"nombre": "Carrocería", "cantidad_disponible": 12, "cantidad_defectuosa": 0, "cantidad_minima": 3},
+            "6": {"nombre": "Asiento", "cantidad_disponible": 36, "cantidad_defectuosa": 2, "cantidad_minima": 8},
+            "7": {"nombre": "Rueda", "cantidad_disponible": 80, "cantidad_defectuosa": 2, "cantidad_minima": 20},
+            "8": {"nombre": "Pintura", "cantidad_disponible": 18, "cantidad_defectuosa": 0, "cantidad_minima": 4},
+            "9": {"nombre": "Sistema electrónico", "cantidad_disponible": 20, "cantidad_defectuosa": 1, "cantidad_minima": 5},
+        },
+        "estaciones": {
+            "1": {"nombre": "Montaje del chasis", "orden": 1, "estado_estacion": ESTADOS_tpl[0],
+                  "piezas": ["1"], "instrucciones": "Colocar y fijar el chasis."},
+            "2": {"nombre": "Montaje del motor", "orden": 2, "estado_estacion": ESTADOS_tpl[0],
+                  "piezas": ["2", "3", "4"], "instrucciones": "Montar el motor del modelo."},
+            "3": {"nombre": "Montaje de la carrocería", "orden": 3, "estado_estacion": ESTADOS_tpl[0],
+                  "piezas": ["5"], "instrucciones": "Ajustar los paneles exteriores."},
+            "4": {"nombre": "Pintura", "orden": 4, "estado_estacion": ESTADOS_tpl[2],
+                  "piezas": ["8"], "instrucciones": "Aplicar el kit de pintura."},
+            "5": {"nombre": "Montaje del interior", "orden": 5, "estado_estacion": ESTADOS_tpl[0],
+                  "piezas": ["6", "9"], "instrucciones": "Instalar asientos y electrónica."},
+            "6": {"nombre": "Montaje de las ruedas", "orden": 6, "estado_estacion": ESTADOS_tpl[0],
+                  "piezas": ["7"], "instrucciones": "Montar y apretar las ruedas."},
+            "7": {"nombre": "Control de calidad", "orden": 7, "estado_estacion": ESTADOS_tpl[0],
+                  "piezas": [], "instrucciones": "Revisar el vehículo completo."},
+        },
+        "vehiculos": {
+            "VIN001": {"modelo": "Lamborghini Urus S", "estado_produccion": "Terminado"},
+            "VIN002": {"modelo": "Lamborghini Revuelto", "estado_produccion": "En montaje"},
+            "VIN003": {"modelo": "Lamborghini Sesto Elemento", "estado_produccion": "En montaje"},
+            "VIN004": {"modelo": "Lamborghini Murciélago LP 640", "estado_produccion": "Pendiente"},
+        },
+        "unidades": {},
+        "controles": [],
+        "historial": [],
+        "preguntas": [
+            {"pregunta": "¿Cuántas horas mínimas debe haber entre el final de una jornada y el inicio de la siguiente?",
+             "opciones": ["8 horas", "10 horas", "12 horas", "14 horas"], "correcta": 3,
+             "explicacion": "El Estatuto de los Trabajadores exige un mínimo de 12 horas."},
+            {"pregunta": "¿Cuántos días naturales de vacaciones anuales como mínimo tiene un trabajador?",
+             "opciones": ["15 días", "21 días", "30 días", "40 días"], "correcta": 3,
+             "explicacion": "Las vacaciones no pueden ser inferiores a 30 días naturales."},
+            {"pregunta": "En una jornada continuada de más de 6 horas, ¿qué descanso mínimo corresponde?",
+             "opciones": ["10 minutos", "15 minutos", "30 minutos", "1 hora"], "correcta": 2,
+             "explicacion": "Se tiene derecho a un descanso mínimo de 15 minutos."},
+            {"pregunta": "¿Qué descanso semanal mínimo ininterrumpido establece la ley?",
+             "opciones": ["1 día", "Día y medio", "2 días", "3 días"], "correcta": 2,
+             "explicacion": "El descanso semanal mínimo es de día y medio ininterrumpido."},
+            {"pregunta": "¿Cómo se llama la ley que recoge los derechos y deberes básicos de los trabajadores?",
+             "opciones": ["Código Civil", "Estatuto de los Trabajadores", "Ley de Sociedades", "Código Penal"],
+             "correcta": 2,
+             "explicacion": "Es el Estatuto de los Trabajadores."},
+        ],
+    }
+    return datos_dict
+
+
+def fn_cargar_dict():
+    """Lee los datos del archivo JSON.
+
+    Returns:
+        dict: Datos guardados, o los iniciales si no hay archivo.
+    """
+    try:
+        with open(ARCHIVO_str, "r", encoding="utf-8") as archivo:
+            return json.load(archivo)
+    except FileNotFoundError:
+        return fn_datos_iniciales_dict()
+
+
+def fn_guardar(datos_dict):
+    """Guarda los datos en el archivo JSON.
+
+    Args:
+        datos_dict (dict): Datos del programa.
+
+    Returns:
+        None
+    """
+    with open(ARCHIVO_str, "w", encoding="utf-8") as archivo:
+        json.dump(datos_dict, archivo, indent=4, ensure_ascii=False)
+
+
+#FUNCIONES DE APOYOO
+
+def fn_pedir_texto_str(mensaje_str):
+    pass
+
+
+def fn_pedir_numero_float(mensaje_str):
+    pass
+
+
+def fn_ahora_str():
+    pass
+
+
+def fn_identificar_operario_str(datos_dict):
+    pass
+
+
+def fn_elegir_estacion_str(datos_dict):
+    pass
+
+
+def fn_unidades_defectuosas_set(datos_dict):
+    pass
+
+
+def fn_filas_inventario_lst(datos_dict):
+    pass
+
+
+#PIEZAS Y CALIDAD
+
+def fn_registrar_unidad(datos_dict, dni_str):
+    pass
+
+
+def fn_control_calidad(datos_dict, dni_str):
+    pass
+
+
+def fn_consultar_unidades(datos_dict):
+    pass
+
+
+def fn_modificar_unidad(datos_dict):
+    pass
+
+
+#INVENTARIO
+
+def fn_mostrar_inventario(datos_dict):
+    pass
+
+
+def fn_entrada_piezas(datos_dict):
+    pass
+
+
+#ESTACIONES
+
+def fn_ver_ficha_estacion(datos_dict):
+    pass
+
+
+def fn_cambiar_estado(datos_dict, dni_str):
+    pass
+
+
+# 
+
+def fn_exportar_informe(datos_dict):
+    pass
+
+
+def fn_jugar(datos_dict):
+    pass
+
+
+#principal
+
+def fn_mostrar_menu():
+    """Muestra el menú principal.
+
+    Returns:
+        None
+    """
+    print("\n===== FABRICA - MENU PRINCIPAL =====")
+    print("-- Piezas y calidad --")
+    print("1. Registrar unidad de pieza")
+    print("2. Control de calidad")
+    print("3. Consultar unidades")
+    print("4. Modificar unidad")
+    print("-- Inventario --")
+    print("5. Ver inventario")
+    print("6. Entrada de piezas")
+    print("-- Estaciones --")
+    print("7. Ver ficha de estación")
+    print("8. Cambiar estado de estación")
+    print("-- Otros --")
+    print("9. Exportar informe")
+    print("10. Juego de normativa laboral")
+    print("0. Salir")
+
+
+def fn_main():
+    """Carga los datos y ejecuta el menu hasta salir.
+
+    Returns:
+        None
+    """
+    try:
+        datos_dict = fn_cargar_dict()
+    except json.JSONDecodeError:
+        print("El archivo de datos esta dañado")
+        return
+
+    dni_str = fn_identificar_operario_str(datos_dict)
+
+    while True:
+        fn_mostrar_menu()
+        opcion_str = input("Opcion: ").strip()
+
+        try:
+            match opcion_str:
+                case "1":
+                    fn_registrar_unidad(datos_dict, dni_str)
+                case "2":
+                    fn_control_calidad(datos_dict, dni_str)
+                case "3":
+                    fn_consultar_unidades(datos_dict)
+                case "4":
+                    fn_modificar_unidad(datos_dict)
+                case "5":
+                    fn_mostrar_inventario(datos_dict)
+                case "6":
+                    fn_entrada_piezas(datos_dict)
+                case "7":
+                    fn_ver_ficha_estacion(datos_dict)
+                case "8":
+                    fn_cambiar_estado(datos_dict, dni_str)
+                case "9":
+                    fn_exportar_informe(datos_dict)
+                case "10":
+                    fn_jugar(datos_dict)
+                case "0":
+                    print("Hasta pronto")
+                    break
+                case _:
+                    print("Opcion no válida")
+        except ValueError as error_exc:
+            print(f"Error: {error_exc}")
+
+
+fn_main()
