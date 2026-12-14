@@ -114,15 +114,48 @@ def fn_guardar(datos_dict):
 #FUNCIONES DE APOYOO
 
 def fn_pedir_texto_str(mensaje_str):
-    pass
+    """Pide un texto que no este vacio.
+    
+        Args:
+            mensaje_str (str): Texto que se muestra al usuario.
+    
+        Returns:
+            str: Texto escrito por el usuario.
+        """
+    while True:
+        texto_str = input(mensaje_str).strip()
+        if texto_str != "":
+            return texto_str
+        print("No puede quedar vacio")
 
 
 def fn_pedir_numero_float(mensaje_str):
-    pass
+    """Pide un número.
+
+        Args:
+            mensaje_str (str): Texto que se muestra al usuario.
+
+        Returns:
+            float: Número escrito por el usuario.
+
+        Raises:
+            ValueError: Si lo escrito no es un número.
+        """
+    texto_str = fn_pedir_texto_str(mensaje_str).replace(",", ".")
+    try:
+        return float(texto_str)
+    except ValueError:
+        raise ValueError("Debes escribir un número")
 
 
 def fn_ahora_str():
-    pass
+    """Obtiene la fecha y la hora actuales.
+    
+        Returns:
+            str: Fecha y hora con el formato AAAA-MM-DD HH:MM:SS.
+        """
+    #el datetime.now() calcula la hora actual y el metodo .strftime() lo pasa a string
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
 def fn_identificar_operario_str(datos_dict):
