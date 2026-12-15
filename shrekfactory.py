@@ -327,7 +327,38 @@ def fn_control_calidad(datos_dict, dni_str):
 
 
 def fn_consultar_unidades(datos_dict):
-    pass
+    """Muestra las unidades y su estado de calidad.
+
+        Args:
+            datos_dict (dict): Datos del programa.
+
+        Returns:
+            None
+        """
+    if not datos_dict["unidades"]:
+            print("Todavía no hay unidades registradas")
+            return
+    
+    revisadas_set = set()
+    for control_dict in datos_dict["controles"]:
+            revisadas_set.add(control_dict["codigo"])
+    defectuosas_set = fn_unidades_defectuosas_set(datos_dict)
+    
+    filas_lst = []
+    for codigo_str, unidad_dict in datos_dict["unidades"].items():
+            if codigo_str in defectuosas_set:
+                calidad_str = "DEFECTUOSA"
+            elif codigo_str in revisadas_set:
+                calidad_str = "apta"
+            else:
+                calidad_str = "sin revisar"
+            filas_lst.append([codigo_str,
+                          datos_dict["piezas"][unidad_dict["id_pieza"]]["nombre"],
+                          datos_dict["estaciones"][unidad_dict["id_estacion"]]["nombre"],
+                          unidad_dict["num_bastidor"], unidad_dict["dni_operario"],
+                          unidad_dict["fecha_hora"], calidad_str])
+    cabecera_lst = ["Codigo", "Pieza", "Estacion", "Bastidor", "Operario", "Fecha", "Calidad"]
+    print(tabulate(filas_lst, headers=cabecera_lst))
 
 
 def fn_modificar_unidad(datos_dict):
