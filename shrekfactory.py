@@ -265,7 +265,7 @@ def fn_registrar_unidad(datos_dict, dni_str):
             raise ValueError("En esta estacion no se montan piezas")
 
     for id_pieza_str in estacion_dict["piezas"]:
-            print(id_pieza_str "." datos_dict['piezas'][id_pieza_str]['nombre'])
+            print(id_pieza_str, ".", datos_dict['piezas'][id_pieza_str]['nombre'])
     id_pieza_str = fn_pedir_texto_str("Id de la pieza: ")
     if id_pieza_str not in estacion_dict["piezas"]:
             raise ValueError("Esa pieza no se monta en esta estacion")
@@ -288,7 +288,42 @@ def fn_registrar_unidad(datos_dict, dni_str):
 
 
 def fn_control_calidad(datos_dict, dni_str):
-    pass
+    """Anota una medida y si la unidad es apta.
+
+        Args:
+            datos_dict (dict): Datos del programa.
+            dni_str (str): DNI del operario.
+
+        Returns:
+            None
+
+        Raises:
+            ValueError: Si la unidad no existe.
+        """
+    codigo_str = fn_pedir_texto_str("Codigo de marcaje: ").upper()
+    if codigo_str not in datos_dict["unidades"]:
+            raise ValueError("Esa unidad no está registrada")
+
+    prueba_str = fn_pedir_texto_str("Prueba realizada: ")
+    valor_float = fn_pedir_numero_float("Valor medido: ")
+    respuesta_str = fn_pedir_texto_str("¿Es apta? (si/no): ").lower()
+    if respuesta_str not in ("si", "no"):
+            raise ValueError("Responde si o no")
+
+    ya_defectuosa_bool = codigo_str in fn_unidades_defectuosas_set(datos_dict)
+    datos_dict["controles"].append({
+            "codigo": codigo_str,
+            "prueba": prueba_str,
+            "valor_medido": valor_float,
+            "apto": respuesta_str == "si",
+            "dni_operario": dni_str,
+            "fecha_hora": fn_ahora_str(),
+        })
+    if respuesta_str == "no" and not ya_defectuosa_bool:
+            id_pieza_str = datos_dict["unidades"][codigo_str]["id_pieza"]
+            datos_dict["piezas"][id_pieza_str]["cantidad_defectuosa"] += 1
+    fn_guardar(datos_dict)
+    print("Control guardado")
 
 
 def fn_consultar_unidades(datos_dict):
