@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factory | Modelos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Cabecera, navegación a la izquierda y logo a la derecha -->
+    <header class="header">
+        <div class="contenedor cabecera">
+            <nav class="navegacion" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a class="activo" aria-current="page" href="modelos.html">Modelos</a>
+                <a href="concurso.html">Producción</a>
+                <a href="innovacion.html">Innovación</a>
+                <a href="FAQ.html">FAQ</a>
+                <a href="ia.html">¿IA?</a>
+            </nav>
+            <!-- Logo de la empresa -->
+            <a class="logo" href="index.html" aria-label="Sherk Factory, inicio">
+                <span>Sherk Factory<span class="logo-punto">.</span></span>
+            </a>
+        </div>
+    </header>
+    <main>
+        
+        <!-- Banner de presentación de modelos -->
+        <section class="banner-modelos">
+            <div class="contenedor banner-modelos-contenido">
+                <!-- Texto introductorio -->
+                <span class="etiqueta">
+                    COLECCIÓN EXCLUSIVA
+                </span>
+                <!-- Título principal -->
+                <h1>¿Acaso buscabas este modelo?</h1>
+                <!-- Imagen del carruaje de cebolla -->
+                <div class="banner-modelos-imagen">
+                    <img src="img/farquad.jpg" alt="Carruaje de cebolla de Shrek">
+                </div>
+                <!-- Frase final -->
+                <p class="frase-modelo">
+                    Pequeño pero potente, con un diseño que combina elegancia y diversión.
+                </p>
+            </div>
+        </section>
+        
+        <!-- Sección de nuestros modelos reales -->
+        <section class="contenedor modelos">
+            <!-- Presentación de los modelos -->
+            <div class="modelos-titulo">
+                <span class="numero-seccion">AH, NO, PERDONA...</span>
+                <h2>Estos sí que son nuestros modelos.</h2>
+                <p>
+                    Menos bromas y más motores.
+                    Descubre los vehículos de nuestra fábrica.
+                </p>
+            </div>
+            <!-- Contenedor de los cuatro modelos -->
+            <div class="modelos-lista">
+                <!-- Modelo 1: Revuelto -->
+                <article class="modelo">
+                    <img src="img/revuelto.png" alt="Lamborghini Revuelto" class="modelos-img">
+                    <div class="modelo-info">
+                        <span class="numero-seccion">MODELO 01</span>
+                        <h3>Lamborghini Revuelto</h3>
+                        <p>
+                            Potencia, diseño y tecnología híbrida en un modelo
+                            pensado para rugir más fuerte que un ogro enfadado.
+                        </p>
+                        <!-- Botón para mostrar las características -->
+                        <button class="boton-modelo" type="button"
+                                onclick="mostrarCaracteristicas('revuelto')">
+                            Ver características
+                        </button>
+                        <!-- Características del coche -->
+                        <div class="datos-modelo" id="revuelto">
+                            <span class="numero-seccion">FICHA TÉCNICA</span>
+                            <h3>Lamborghini Revuelto</h3>
+                            <p><b>Motor:</b> V12 híbrido</p>
+                            <p><b>Potencia:</b> 1.015 CV</p>
+                            <p><b>Velocidad máxima:</b> 350 km/h</p>
+                            <p><b>Aceleración de 0 a 100:</b> 2,5 segundos</p>
+                            <p><b>Combustible:</b> Gasolina y electricidad</p>
+                            <p class="precio-modelo">480.000 €</p>
+                            <!-- Botón para volver al modelo -->
+                            <button class="boton-modelo" type="button"
+                                    onclick="mostrarCaracteristicas('revuelto')">
+                                Volver al modelo
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Modelo 2: Sexto Elemento -->
+                <article class="modelo" id="sexto-elemento">
+                    <img src="img/sextoelemento.png" alt="Lamborghini Sexto Elemento" class="modelos-img">
+                    <div class="modelo-info">
+                        <span class="best-seller">★ BEST SELLER</span>
+                        <h3>Lamborghini Sexto Elemento</h3>
+                        <p>
+                            Uno de los grandes iconos de la velocidad.
+                            Perfecto para salir disparado del pantano.
+                        </p>
+                        <!-- Botón para mostrar las características -->
+                        <button class="boton-modelo" type="button"
+                                onclick="mostrarCaracteristicas('sesto')">
+                            Ver características
+                        </button>
+                        <!-- Características del coche -->
+                        <div class="datos-modelo" id="sesto">
+                            <span class="numero-seccion">★ BEST SELLER</span>
+                            <h3>Lamborghini Sesto Elemento</h3>
+                            <p><b>Motor:</b> V10</p>
+                            <p><b>Potencia:</b> 570 CV</p>
+                            <p><b>Velocidad máxima:</b> 320 km/h</p>
+                            <p><b>Aceleración de 0 a 100:</b> 2,5 segundos</p>
+                            <p><b>Combustible:</b> Gasolina</p>
+                            <p class="precio-modelo">2.200.000 €</p>
+                            <!-- Botón para volver al modelo -->
+                            <button class="boton-modelo" type="button"
+                                    onclick="mostrarCaracteristicas('sesto')">
+                                Volver al modelo
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Modelo 3: Urus -->
+                <article class="modelo">
+                    <img src="img/urus.png" alt="Lamborghini Urus" class="modelos-img">
+                    <div class="modelo-info">
+                        <span class="numero-seccion">MODELO 02</span>
+                        <h3>Lamborghini Urus</h3>
+                        <p>
+                            Espacio, fuerza y carácter. Ideal para dominar
+                            la carretera o cualquier terreno pantanoso.
+                        </p>
+                        <!-- Botón para mostrar las características -->
+                        <button class="boton-modelo" type="button"
+                                onclick="mostrarCaracteristicas('urus')">
+                            Ver características
+                        </button>
+                        <!-- Características del coche -->
+                        <div class="datos-modelo" id="urus">
+                            <span class="numero-seccion">FICHA TÉCNICA</span>
+                            <h3>Lamborghini Urus</h3>
+                            <p><b>Motor:</b> V8 biturbo</p>
+                            <p><b>Potencia:</b> 650 CV</p>
+                            <p><b>Velocidad máxima:</b> 305 km/h</p>
+                            <p><b>Aceleración de 0 a 100:</b> 3,6 segundos</p>
+                            <p><b>Combustible:</b> Gasolina</p>
+                            <p class="precio-modelo">245.000 €</p>
+                            <!-- Botón para volver al modelo -->
+                            <button class="boton-modelo" type="button"
+                                    onclick="mostrarCaracteristicas('urus')">
+                                Volver al modelo
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Modelo 4: Murcielago -->
+                <article class="modelo">
+                    <img src="img/murcielago.png" alt="Lamborghini Murciélago" class="modelos-img">
+                    <div class="modelo-info">
+                        <span class="numero-seccion">MODELO 03</span>
+                        <h3>Lamborghini Murciélago</h3>
+                        <p>
+                            Diseño moderno, espíritu innovador y prestaciones
+                            dignas de nuestra fábrica.
+                        </p>
+                        <!-- Botón para mostrar las características -->
+                        <button class="boton-modelo" type="button"
+                                onclick="mostrarCaracteristicas('murcielago')">
+                            Ver características
+                        </button>
+                        <!-- Características del coche -->
+                        <div class="datos-modelo" id="murcielago">
+                            <span class="numero-seccion">FICHA TÉCNICA</span>
+                            <h3>Lamborghini Murciélago</h3>
+                            <p><b>Motor:</b> V12</p>
+                            <p><b>Potencia:</b> 640 CV</p>
+                            <p><b>Velocidad máxima:</b> 340 km/h</p>
+                            <p><b>Aceleración de 0 a 100:</b> 3,4 segundos</p>
+                            <p><b>Combustible:</b> Gasolina</p>
+                            <p class="precio-modelo">320.000 €</p>
+                            <!-- Botón para volver al modelo -->
+                            <button class="boton-modelo" type="button"
+                                    onclick="mostrarCaracteristicas('murcielago')">
+                                Volver al modelo
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    <!-- Pie de página: datos provisionales de contacto -->
+    <footer class="footer" id="contacto">
+        <div class="contenedor footer-contenido">
+            <div>
+                <a class="logo logo-footer" href="index.html">Sherk Factory</a>
+                <p>La mejor gestión del pantano.</p>
+            </div>
+            <div>
+                <h2>Contacto</h2>
+                <p>Correo: sherkfactory@ogre.com</p>
+                <p>Teléfono: 943 123 456</p>
+            </div>
+            <div>
+                <h2>Explora</h2>
+                <a href="modelos.html">Modelos de coches</a>
+                <a href="produccion.html">Línea de producción</a>
+                <a href="concurso.html">Concurso de animación</a>
+            </div>
+        </div>
+        <div class="contenedor footer-final">© 2026 SherkFactory - Reto 3</div>
+    </footer>
+    <script src="modelos.js"></script>
+</body>
+</html>

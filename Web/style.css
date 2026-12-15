@@ -1,0 +1,1682 @@
+/* ESTILOS GENERALES */
+
+/* Incluimos el padding y el borde en el tamaño de los elementos */
+* {
+    box-sizing: border-box;
+}
+
+/* Estilos generales de la página */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #24352b;
+    background-color: #f5f7f3;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ocupa el espacio libre para mantener el footer abajo */
+main {
+    flex: 1;
+}
+
+/* Quitamos el subrayado de los enlaces */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Destacamos los enlaces al navegar con el teclado */
+a:focus {
+    outline: 2px solid #6fae76;
+}
+
+/* Centramos el contenido y limitamos su anchura */
+.contenedor {
+    width: 90%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+
+/* HEADER Y NAVEGACIÓN  */
+
+/* Fondo y borde de la cabecera */
+.header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #dfe7df;
+}
+
+/* Colocamos la navegación a la izquierda y el logo a la derecha */
+.cabecera {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Colocamos los enlaces uno al lado del otro */
+.navegacion {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Estilo de los enlaces del menú */
+.navegacion a {
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 0;
+    border-bottom: 2px solid transparent;
+}
+
+/* Destacamos la página activa y el enlace al pasar el ratón */
+.navegacion a:hover,
+.navegacion .activo {
+    color: #367453;
+    border-bottom: 2px solid #367453;
+}
+
+/* Estilo general del logo */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #173a2c;
+}
+
+/* Tamaño del icono del logo */
+.logo-icono {
+    width: 36px;
+    height: 36px;
+}
+
+/* Color del punto del logo */
+.logo-punto {
+    color: #77aa65;
+}
+
+/* Tamaño del logo si utilizamos una imagen */
+.logo img {
+    width: 150px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* BANNER PRINCIPAL */
+
+/* Fondo verde oscuro del banner */
+.banner {
+    background-color: #173a2c;
+    color: #ffffff;
+}
+
+/* Colocamos el texto y la imagen en dos columnas */
+.banner-contenido {
+    min-height: 390px;
+    padding: 42px 0;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+}
+
+/* El texto ocupa una parte del banner */
+.banner-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Pequeño texto situado encima del título */
+.etiqueta {
+    color: #b6df94;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Título principal del banner */
+.banner h1 {
+    font-size: 52px;
+    line-height: 1.1;
+    margin: 18px 0;
+    max-width: 570px;
+}
+
+/* Texto descriptivo del banner */
+.banner p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #dcebe0;
+    max-width: 470px;
+    margin: 0 0 24px;
+}
+
+/* Diseño del botón del banner */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    background-color: #b6df94;
+    color: #173a2c;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 14px 20px;
+    border-radius: 4px;
+}
+
+/* Cambiamos el color del botón al pasar el ratón */
+.boton:hover {
+    background-color: #ffffff;
+}
+
+/* Contenedor de la imagen, situado a la derecha del texto */
+.banner-imagen {
+    flex: 1;
+    min-width: 0;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Adaptamos la imagen al espacio sin deformarla ni recortarla */
+.banner-imagen img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+/* Aviso provisional cuando todavía no tenemos una imagen */
+.imagen-aviso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+    color: #d2e3d4;
+}
+
+/* Tamaño del icono del aviso */
+.imagen-aviso svg {
+    width: 54px;
+    height: 54px;
+}
+
+/* Estilo de los pequeños textos decorativos de la imagen */
+.marca-esquina,
+.marca-inferior {
+    position: absolute;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #b4cbb8;
+}
+
+/* Colocamos el texto en la esquina superior izquierda */
+.marca-esquina {
+    top: 16px;
+    left: 16px;
+}
+
+/* Colocamos el texto en la esquina inferior derecha */
+.marca-inferior {
+    bottom: 16px;
+    right: 16px;
+}
+
+
+/* QUIÉNES SOMOS Y NUESTRO PROPÓSITO */
+/* Colocamos las dos secciones una al lado de la otra */
+.informacion {
+    display: flex;
+    gap: 24px;
+    padding: 40px 0;
+}
+
+/* Diseño de los dos bloques de información */
+.seccion-info {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid #dfe7df;
+    border-top: 3px solid #367453;
+    border-radius: 4px;
+}
+
+/* Texto pequeño situado encima de los títulos */
+.numero-seccion {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #367453;
+}
+
+/* Títulos de los bloques informativos */
+.seccion-info h2 {
+    color: #173a2c;
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+/* Párrafos de los bloques informativos */
+.seccion-info p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* NUESTRA HISTORIA */
+/* Contenedor principal de nuestra historia */
+.historia {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background-color: #dcebe0;
+    padding: 30px 30px 0 30px;
+    margin-bottom: 40px;
+    border-radius: 4px;
+}
+
+/* Contenedor de la imagen de Asno */
+.historia-imagen {
+    width: 30%;
+    align-self: flex-end;
+}
+
+/* Tamaño y adaptación de la imagen */
+.historia-imagen img {
+    width: 70%;
+    max-width: 380px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Contenedor del texto */
+.historia-texto {
+    width: 70%;
+    padding-bottom: 30px;
+}
+
+/* Título de nuestra historia */
+.historia-texto h2 {
+    color: #173a2c;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+/* Párrafos de nuestra historia */
+.historia-texto p {
+    color: #24352b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Frase graciosa de Asno */
+.historia-texto .historia-frase {
+    color: #367453;
+    font-style: italic;
+    font-weight: bold;
+}
+
+
+/* FOOTER Y CONTACTO */
+/* Fondo y color del texto del footer */
+.footer {
+    background-color: #102b20;
+    color: #dcebe0;
+}
+
+/* Organizamos la información del footer en columnas */
+.footer-contenido {
+    display: flex;
+    gap: 32px;
+    padding-top: 30px;
+    padding-bottom: 26px;
+}
+
+/* Repartimos el espacio entre las columnas */
+.footer-contenido div {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Títulos de los apartados del footer */
+.footer h2 {
+    color: #ffffff;
+    font-size: 15px;
+    margin: 6px 0 12px;
+}
+
+/* Estilo de los textos y enlaces del footer */
+.footer p,
+.footer a {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 5px 0;
+    display: block;
+    overflow-wrap: break-word;
+}
+
+/* Cambiamos el color de los enlaces al pasar el ratón */
+.footer a:hover {
+    color: #b6df94;
+}
+
+/* Mantenemos el tamaño y el color del logo del footer */
+.footer .logo {
+    display: inline-flex;
+    font-size: 32px;
+    color: #ffffff;
+}
+
+/* Color del logo del footer */
+.logo-footer {
+    color: #ffffff;
+}
+
+/* Parte inferior del footer con los derechos de autor */
+.footer-final {
+    border-top: 1px solid #385347;
+    padding: 15px 0;
+    font-size: 12px;
+    color: #c0d0c3;
+}
+
+/* PÁGINAS SECUNDARIAS */
+/* Espacio general de las páginas secundarias */
+.pagina-secundaria {
+    padding-top: 55px;
+    padding-bottom: 65px;
+}
+
+/* Título de las páginas secundarias */
+.pagina-secundaria h1 {
+    font-size: 42px;
+    color: #173a2c;
+    margin: 14px 0;
+}
+
+/* Texto de las páginas secundarias */
+.pagina-secundaria p {
+    line-height: 1.7;
+}
+
+/* Espacio reservado para añadir contenido más adelante */
+.espacio-contenido {
+    margin-top: 28px;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    border: 1px dashed #367453;
+    background-color: #dcebe0;
+    border-radius: 4px;
+}
+
+/* PÁGINA DE MODELOS */
+/* BANNER DE LA PÁGINA DE MODELOS */
+/* Fondo y distribución del banner */
+.banner-modelos {
+    background-color: #173a2c;
+    color: #ffffff;
+    text-align: center;
+    padding: 45px 0;
+}
+
+/* Centramos los elementos del banner */
+.banner-modelos-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Título principal del banner */
+.banner-modelos h1 {
+    font-size: 46px;
+    margin: 18px 0;
+}
+
+/* Contenedor de la imagen de modelo exclusivo */
+.banner-modelos-imagen {
+    width: 50%;
+    max-width: 550px;
+    margin: 20px 0;
+}
+
+/* Adaptamos la imagen sin deformarla */
+.banner-modelos-imagen img {
+    width: 100%;
+    border-radius: 20px;
+    height: auto;
+    display: block;
+}
+
+/* Nombre del modelo exclusivo */
+.banner-modelos h2 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+/* Descripción del modelo */
+.banner-modelos p {
+    color: #dcebe0;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 10px 0;
+}
+
+/* Pequeña frase al final del banner */
+.banner-modelos .frase-modelo {
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* Presentación de los modelos */
+.modelos-titulo {
+    text-align: center;
+    padding-top: 40px;
+    margin-bottom: 40px;
+}
+
+/* Título de la sección */
+.modelos-titulo h2 {
+    color: #173a2c;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+/* Texto de presentación */
+.modelos-titulo p {
+    color: #333333;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Colocamos dos modelos por fila */
+.modelos-lista {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 40px;
+}
+
+/* Diseño de cada tarjeta */
+.modelo {
+    width: 48%;
+    height: 500px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-top: 3px solid #367453;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Imagen de cada vehículo */
+.modelo img {
+    width: 80%;
+    height: 230px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* Contenedor de la información */
+.modelo-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-align: left;
+}
+
+/* Nombre del vehículo */
+.modelo-info h3 {
+    color: #173a2c;
+    font-size: 26px;
+    margin: 12px 0;
+    margin-top: 20px;
+}
+
+/* Descripción del vehículo */
+.modelo-info p {
+    color: #333333;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 0;
+}
+
+/* CARACTERÍSTICAS DE LOS MODELOS */
+/* Colocamos las características encima del modelo */
+.datos-modelo {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f5f7f3;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow: auto;
+}
+
+/* Mostramos las características al pulsar el botón */
+.datos-modelo.visible {
+    display: block;
+}
+
+/* Nombre del modelo */
+.datos-modelo h3 {
+    color: #173a2c;
+    font-size: 26px;
+    margin: 15px 0;
+}
+
+/* Texto de las características */
+.datos-modelo p {
+    font-size: 16px;
+    margin: 15px 0;
+    border-bottom: 1px solid #dddddd;
+    padding-bottom: 10px;
+}
+
+/* Destacamos el precio */
+.datos-modelo .precio-modelo {
+    color: #173a2c;
+    font-size: 30px;
+    font-weight: bold;
+    border: none;
+}
+
+
+/* Botón de características */
+.boton-modelo {
+    width: 100%;
+    background-color: #173a2c;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 0px;
+}
+
+/* Cambiamos el color al pasar el ratón */
+.boton-modelo:hover {
+    background-color: #dcebe0;
+    color: #173a2c;
+}
+
+/* Etiqueta del modelo más vendido */
+.best-seller {
+    background-color: #dcebe0;
+    color: #367453;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Igualamos la altura de las etiquetas */
+.modelo-info > :first-child {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    box-sizing: border-box;
+    margin: 0;
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+/* BANNER DE PREGUNTAS FRECUENTES */
+/* Fondo y distribución del banner */
+.banner-faq {
+    background-color: #dcebe0;
+    text-align: center;
+    padding: 45px 0;
+}
+
+/* Título principal del banner */
+.banner-faq h1 {
+    color: #173a2c;
+    font-size: 46px;
+    margin: 15px 0;
+}
+
+/* Texto descriptivo del banner */
+.banner-faq p {
+    color: #24352b;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* PREGUNTAS FRECUENTES */
+/* Contenedor general de las preguntas */
+.faq {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* Separación del título del apartado */
+.faq-titulo {
+    margin-bottom: 25px;
+}
+
+/* Título de las preguntas generales */
+.faq-titulo h2 {
+    color: #173a2c;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+/* Diseño de cada pregunta */
+.pregunta {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-left: 3px solid #367453;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    padding: 20px;
+}
+
+/* Estilo del texto de la pregunta */
+.pregunta summary {
+    color: #173a2c;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Cambiamos el color al pasar el ratón */
+.pregunta summary:hover {
+    color: #367453;
+}
+
+/* Estilo de las respuestas */
+.pregunta p {
+    color: #333333;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 15px 0 0 0;
+}
+
+/* Apartado de preguntas en inglés */
+.faq-ingles {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #dddddd;
+}
+
+/* Texto de presentación en inglés */
+.faq-ingles p {
+    color: #333333;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* PREGUNTAS DESDE EL PANTANO */
+/* Colocamos el texto y la imagen en dos columnas */
+.faq-humor {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5%;
+    margin-top: 40px;
+    margin-bottom: 25px;
+    border-top: 1px solid #dddddd;
+    padding-top: 30px;
+}
+
+/* Contenedor del texto */
+.faq-humor-texto {
+    width: 55%;
+    margin-bottom: -15px;
+}
+
+/* Título de las preguntas graciosas */
+.faq-humor-texto h2 {
+    color: #173a2c;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+/* Texto de presentación */
+.faq-humor-texto p {
+    color: #333333;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Tamaño y posición de la imagen */
+.faq-humor img {
+    width: 80%;
+    max-width: 350px;
+    align-self: center;
+    border-radius: 5px;
+    border: 1px solid #173a2c;
+    opacity: 0.95;
+}
+
+/* CONTACTO DE PREGUNTAS FRECUENTES */
+/* Contenedor del apartado de contacto */
+.faq-contacto {
+    background-color: #dcebe0;
+    text-align: center;
+    padding: 35px;
+    margin-top: 40px;
+    border-radius: 4px;
+}
+
+/* Título del apartado de contacto */
+.faq-contacto h2 {
+    color: #173a2c;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+/* Texto del apartado de contacto */
+.faq-contacto p {
+    color: #24352b;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+#contacto  {
+    background-color: #173a2c;
+    color: white;
+}
+
+
+/* BANNER DEL CONCURSO DE ANIMACIÓN */
+/* Fondo y distribución del banner */
+.banner-concurso {
+    background-color: #dcebe0;
+    text-align: center;
+    padding: 45px 0;
+}
+
+/* Título principal del concurso */
+.banner-concurso h1 {
+    color: #173a2c;
+    font-size: 46px;
+    margin: 15px 0;
+}
+
+/* Texto descriptivo del banner */
+.banner-concurso p {
+    color: #24352b;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* CONCURSO DE ANIMACIÓN */
+/* Contenedor general del concurso */
+.concurso {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* Presentación de los participantes */
+.concurso-titulo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* Título de los participantes */
+.concurso-titulo h2 {
+    color: #173a2c;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+/* Texto de presentación */
+.concurso-titulo p {
+    color: #333333;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* PARTICIPANTES DEL CONCURSO */
+/* Colocamos dos participantes por fila */
+.participantes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* Diseño de cada participante */
+.participante {
+    width: 48%;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-top: 3px solid #367453;
+    border-radius: 4px;
+    padding: 25px;
+}
+
+/* Nombre de cada participante */
+.participante h2 {
+    color: #173a2c;
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+/* Descripción de cada participante */
+.participante p {
+    color: #333333;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Espacio reservado para cada animación */
+.espacio-animacion {
+    width: 100%;
+    min-height: 280px;
+    background-color: #f5f7f3;
+    border: 1px dashed #367453;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+/* Texto provisional de las animaciones */
+.espacio-animacion p {
+    color: #367453;
+    padding: 15px;
+}
+
+/* GANADOR DEL CONCURSO */
+/* Contenedor del ganador final */
+.ganador {
+    background-color: #dcebe0;
+    border: 1px solid #367453;
+    border-top: 3px solid #367453;
+    border-radius: 4px;
+    padding: 40px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* Título del apartado ganador */
+.ganador h2 {
+    color: #173a2c;
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+/* Nombre del ganador */
+.ganador h3 {
+    color: #367453;
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+/* Espacio reservado para la animación ganadora */
+.espacio-ganador {
+    width: 90%;
+    max-width: 850px;
+    min-height: 350px;
+    background-color: #ffffff;
+    border: 1px dashed #367453;
+    border-radius: 4px;
+    margin: 30px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Texto provisional de la animación ganadora */
+.espacio-ganador p {
+    color: #367453;
+    font-size: 16px;
+    padding: 15px;
+}
+
+/* Frases graciosas del concurso */
+.concurso .concurso-frase,
+.banner-concurso .concurso-frase {
+    color: #367453;
+    font-style: italic;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* ANIMACIÓN DE VALENTINA */
+/* Contenedor general de la animación */
+.fabrica-valentina {
+    width: 100%;
+    padding: 15px;
+    text-align: center;
+    background-color: #dcebe0;
+}
+
+/* Escenario del montaje */
+.montaje-valentina {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    background-color: #ffffff;
+    border-bottom: 15px solid #444444;
+}
+
+/* Posición inicial del chasis */
+.chasis-valentina {
+    position: absolute;
+    width: 66%;
+    bottom: 2px;
+    left: -100%;
+    transition: left 1s;
+}
+
+/* Posición inicial de las ruedas */
+.ruedas-valentina {
+    position: absolute;
+    width: 70%;
+    bottom: -100px;
+    left: 15%;
+    opacity: 0;
+    transition: 1s;
+}
+
+/* Posición inicial de la carrocería */
+.carroceria-valentina {
+    position: absolute;
+    width: 70%;
+    bottom: 200px;
+    left: 15%;
+    opacity: 0;
+    transition: 1s;
+}
+
+/* Ocultamos inicialmente el mensaje final */
+.fabrica-valentina .mensaje-valentina {
+    color: #173a2c;
+    font-weight: bold;
+    font-size: 13px;
+    margin: 8px 0;
+    padding: 0;
+    opacity: 1;
+}
+
+/* Diseño del botón */
+.boton-produccion {
+    background-color: #173a2c;
+    color: #ffffff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* TAMAÑO DE LA ANIMACIÓN DE VALENTINA */
+/* Igualamos el tamaño al resto de participantes */
+#animacion-valentina {
+    height: 280px;
+}
+
+/* Adaptamos el contenido al tamaño del cuadro */
+.fabrica-valentina {
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Reducimos el tamaño del título */
+.fabrica-valentina h3 {
+    font-size: 18px;
+    margin: 0 0 10px 0;
+}
+
+/* Adaptamos el escenario al espacio disponible */
+.montaje-valentina {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    border-bottom: 10px solid #444444;
+}
+
+/* Adaptamos las imágenes al escenario */
+.chasis-valentina,
+.ruedas-valentina,
+.carroceria-valentina {
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Reducimos el espacio del mensaje final */
+.fabrica-valentina .mensaje-valentina {
+    font-size: 13px;
+    margin: 8px 0;
+    padding: 0;
+}
+
+/* Reducimos el tamaño del botón y lo centramos */
+.boton-produccion {
+    padding: 8px 15px;
+    font-size: 13px;
+    align-self: center;
+    font-weight: 500; /* semi-bold */
+}
+
+/* ANIMACIÓN DE ERIK */
+/* Adaptamos el canvas al cuadro de la animación */
+#canvas-erik {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Fondo del escenario de Erik */
+#animacion-erik {
+    background-color: #ffffff;
+}
+
+/* ANIMACIÓN DE IBON */
+/* Adaptamos el canvas al cuadro de la animación */
+#canvas-ibon {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Fondo del escenario de Ibon */
+#animacion-ibon {
+    background-color: #ffffff;
+}
+
+/* ANIMACIÓN DE OIER */
+/* Distribución del escenario y el botón */
+#animacion-oier {
+    flex-direction: column;
+    gap: 10px;
+    height: 280px;
+    padding: 10px;
+    background-color: #ffffff;
+}
+
+/* Adaptamos el canvas al cuadro de la animación */
+#canvas-oier {
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    object-fit: contain;
+    background-color: #bde3ff;
+    border-radius: 4px;
+    display: block;
+}
+
+/* Tamaño del botón de reinicio */
+#animacion-oier .boton-produccion {
+    padding: 8px 15px;
+    font-size: 13px;
+}
+
+/* BANNER DE INNOVACIÓN */
+/* Fondo del banner y centrado del contenido */
+.banner-innovacion {
+    background-color: #dcebe0;
+    padding: 45px 0;
+    text-align: center;
+}
+
+/* Título principal */
+.banner-innovacion h1 {
+    color: #173a2c;
+    font-size: 46px;
+    margin: 15px 0;
+}
+
+/* Texto del banner */
+.banner-innovacion p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Centramos el título de aspectos */
+#aspectos {
+    text-align: center;
+}
+
+/* ANIMACIÓN GANADORA */
+/* Adaptamos la animación al cuadro grande */
+#animacion-ganadora .fabrica-valentina {
+    width: 100%;
+    height: auto;
+    padding: 25px;
+    background-color: transparent;
+}
+
+/* Título de la animación ganadora */
+#animacion-ganadora h4 {
+    color: #173a2c;
+    font-size: 24px;
+    margin: 0 0 20px 0;
+}
+
+/* Ampliamos el escenario de fabricación */
+#animacion-ganadora .montaje-valentina {
+    flex: none;
+    height: 280px;
+}
+
+/* Tamaño del mensaje de cada fase */
+#animacion-ganadora .mensaje-valentina {
+    font-size: 17px;
+    margin: 20px 0;
+}
+
+/* Tamaño del botón */
+#animacion-ganadora .boton-produccion {
+    font-size: 15px;
+    padding: 12px 25px;
+}
+
+/* PROGRAMACIÓN */
+/* Fondo del apartado de programación */
+.programacion {
+    background-color: #173a2c;
+    color: #ffffff;
+    padding: 30px 0;
+}
+
+/* Colocamos el texto y la imagen en dos columnas */
+.programacion-contenido {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Contenedor del texto */
+.programacion-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Título de programación */
+.programacion-texto h2 {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+/* Descripción del programa */
+.programacion-texto p {
+    color: #dcebe0;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Contenedor de la imagen */
+.programacion-imagen {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+/* Imagen responsive del programa */
+.programacion-imagen img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* SOSTENIBILIDAD, DIGITALIZACIÓN Y EMPLEABILIDAD */
+/* Contenedor general */
+.innovacion {
+    width: 85%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding-top: 50px;
+    padding-bottom: 100px;
+}
+
+/* Distribución de cada apartado */
+.innovacion-bloque {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 30px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+/* Contenedor del texto */
+.innovacion-texto {
+    flex: 2;
+    min-width: 0;
+}
+
+/* Títulos de los apartados */
+.innovacion-texto h2 {
+    color: #173a2c;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+/* Párrafos de los apartados */
+.innovacion-texto p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Contenedor de las imágenes */
+.innovacion-imagen {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+/* Tamaño de las imágenes */
+.innovacion-imagen img {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+}
+
+/* Botón del juego de empleabilidad */
+.boton-juego {
+    display: inline-block;
+    background-color: #b6cf8b;
+    color: #173a2c;
+    padding: 12px 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/*PODCAST Y REDES SOCIALES*/
+/* Fondo del apartado */
+.redes-sociales {
+    background-color: #dcebe0;
+    padding: 20px 0;
+}
+
+/* Título principal */
+.redes-sociales h2 {
+    color: #173a2c;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Colocamos los apartados uno al lado del otro */
+.redes-contenido {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 50px;
+    max-width: 950px;
+}
+
+/* Ancho de los dos apartados */
+.podcast,
+.redes-enlaces {
+    width: 45%;
+}
+
+/* Imagen del podcast */
+.podcast img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid #173a2c;
+    opacity: 0.95;
+}
+
+/* Títulos de los apartados */
+.redes-contenido h3 {
+    color: #173a2c;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+/* Ajuste del titulo de siguenos */
+ #siguenos{
+    margin-top: 0;
+}
+
+/*Div de las Redes sociales */
+.redes-sociales {
+    background-color: #dcebe0;
+    padding: 40px 0;
+    margin-bottom: 100px;
+}
+
+/* Iconos de las redes sociales */
+.redes-enlaces img {
+    width: 35px;
+    height: auto;
+    margin-right: 15px;
+}
+
+/* Efecto al pasar el ratón */
+.redes-enlaces img:hover {
+    opacity: 0.7;
+}
+
+/* Cambiamos el color al pasar el ratón */
+.boton-juego:hover {
+    background-color: #a0bd70;
+}
+
+/* INTELIGENCIA ARTIFICIAL */
+/* Contenedor general del apartado */
+/* Fondo y distribución del banner */
+.banner-ia {
+    background-color: #dcebe0;
+    padding: 45px 0;
+    text-align: center;
+}
+
+/* Título principal */
+.banner-ia h2 {
+    color: #173a2c;
+    font-size: 46px;
+    margin: 15px 0;
+}
+
+/* Texto del banner */
+.banner-ia p {
+    color: #24352b;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Distribución general del apartado */
+.inteligencia-artificial {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 40px 0 50px;
+}
+
+/* Contenedor del texto */
+.ia-texto {
+    width: 55%;
+}
+
+/* Títulos de los apartados */
+.ia-texto h3 {
+    color: #173a2c;
+    font-size: 24px;
+    margin: 15px 0 10px;
+}
+
+/* Textos del apartado */
+.ia-texto p {
+    color: #333333;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* Contenedor de la imagen */
+.ia-ejemplo {
+    width: 45%;
+}
+
+/* Imagen del esquema visual */
+.ia-ejemplo img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid #dddddd;
+}
+
+/* Texto debajo de la imagen */
+.ia-ejemplo p {
+    font-size: 12px;
+    color: #367453;
+    text-align: center;
+    font-style: italic;
+}
+
+/* FASES DE LA PRODUCCIÓN - Valentina Animación*/
+/* Primera fase: entra el chasis */
+.fase-1 .chasis-valentina {
+    left: 17%;
+}
+
+/* Segunda fase: colocamos las ruedas */
+.fase-2 .ruedas-valentina {
+    bottom: 0;
+    opacity: 1;
+}
+
+/* Tercera fase: colocamos la carrocería */
+.fase-3 .carroceria-valentina {
+    bottom: -4px;
+    opacity: 1;
+}
+
+/* Cuarta fase: mostramos el mensaje final */
+.fase-4 .mensaje-valentina {
+    opacity: 1;
+}
+
+/* Cambiamos el color al pasar el ratón */
+.boton-produccion:hover {
+    background-color: #367453;
+}
+
+/* DISEÑO RESPONSIVE */
+/* Adaptamos el diseño a pantallas de 760 px o menos */
+@media (max-width: 760px) {
+
+
+    /* Colocamos el logo encima del menú */
+    .cabecera {
+        flex-direction: column-reverse;
+        gap: 12px;
+        padding: 16px 0;
+    }
+
+    .header-derecha {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    }
+
+    /* Centramos los enlaces del menú */
+    .navegacion {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    /* Reducimos el tamaño de los enlaces */
+    .navegacion a {
+        font-size: 14px;
+    }
+
+    /* Colocamos la imagen debajo del texto del banner */
+    .banner-contenido {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 28px;
+        padding: 32px 0;
+    }
+
+    /* Reducimos el tamaño del título del banner */
+    .banner h1 {
+        font-size: 36px;
+    }
+
+    /* Quitamos la altura mínima del contenedor de la imagen */
+    .banner-imagen {
+        min-height: 0;
+    }
+
+    /* La imagen ocupa todo el ancho disponible */
+    .banner-imagen img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Colocamos la imagen encima del texto */
+    .historia {
+        flex-direction: column;
+        gap: 20px;
+        padding: 24px;
+    }
+
+    /* Adaptamos el contenedor de la imagen */
+    .historia-imagen {
+        width: 100%;
+    }
+
+    /* Reducimos el tamaño de Asno */
+    .historia-imagen img {
+        max-width: 200px;
+    }
+
+    /* Adaptamos el ancho del texto */
+    .historia-texto {
+        width: 100%;
+    }
+
+    /* Reducimos el tamaño del título */
+    .historia-texto h2 {
+        font-size: 26px;
+    }
+
+    /* Colocamos las secciones informativas y el footer en vertical */
+    .informacion,
+    .footer-contenido {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    /* Reducimos el espacio de la sección de información */
+    .informacion {
+        padding: 26px 0;
+    }
+
+    /* Reducimos el espacio interior de los bloques */
+    .seccion-info {
+        padding: 24px;
+    }
+
+        /* Reducimos el tamaño de los títulos de otras páginas */
+    .pagina-secundaria h1 {
+        font-size: 32px;
+    }
+
+    /* Adaptación de la página de modelos */
+
+    /* Reducimos el tamaño del título */
+    .modelos-titulo h2 {
+        font-size: 28px;
+    }
+
+    /* Colocamos los modelos uno debajo del otro */
+    .modelos-lista {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Adaptamos el ancho de las tarjetas */
+    .modelo {
+        width: 100%;
+    }
+
+    /* Reducimos el tamaño de las imágenes */
+    .modelo img {
+        height: 200px;
+    }
+
+    /* Adaptamos el espacio de la información */
+    .modelo-info {
+        padding: 20px;
+    }
+
+    /* Adaptación de la sección humor a móviles */
+    .faq-humor {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    /* Adaptación de la sección humor a móviles */
+    .faq-humor-texto {
+        width: 100%;
+    }
+    /* Adaptación de la imagen de humor a móviles */
+    .faq-humor-imagen {
+        width: 100%;
+        justify-content: center;
+    }
+    /* Adaptación de la imagen de humor a móviles */
+    .faq-humor-imagen img {
+        max-width: 150px;
+    }
+}
+    /* Adaptación de la animación de Valentina a móviles */
+    /* Igualamos la altura de la animación en móviles */
+    #animacion-valentina {
+        height: 220px;
+    }
+
+    /* Reducimos el espacio interior */
+    .fabrica-valentina {
+        padding: 8px;
+    }
+
+    /* Reducimos el tamaño del título */
+    .fabrica-valentina h3 {
+        font-size: 16px;
+    }
+
+        /* Adaptación de la animación ganadora a móviles */
+    #animacion-ganadora .fabrica-valentina {
+        padding: 15px;
+    }
+
+    /* Reducimos la altura del escenario */
+    #animacion-ganadora .montaje-valentina {
+        height: 180px;
+    }
+
+    /* Reducimos el tamaño del título */
+    #animacion-ganadora h4 {
+        font-size: 18px;
+    }
+
+    /* Adaptamos el mensaje de producción */
+    #animacion-ganadora .mensaje-valentina {
+        font-size: 14px;
+    }

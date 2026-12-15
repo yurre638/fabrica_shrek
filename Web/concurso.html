@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factory | Concurso</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+    <!-- Cabecera, navegación a la izquierda y logo a la derecha -->
+    <header class="header">
+        <div class="contenedor cabecera">
+            <nav class="navegacion" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="modelos.html">Modelos</a>
+                <a class="activo" aria-current="page" href="concurso.html">Producción</a>
+                <a href="innovacion.html">Innovación</a>
+                <a href="FAQ.html">FAQ</a>
+                <a href="ia.html">¿IA?</a>
+            </nav>
+            <!-- Logo de la empresa -->
+            <a class="logo" href="index.html" aria-label="Sherk Factory, inicio">
+                <span>Sherk Factory<span class="logo-punto">.</span></span>
+            </a>
+        </div>
+    </header>
+    
+    <!-- Banner del concurso de animación -->
+    <section class="banner-concurso">
+        <div class="contenedor">
+            <span class="numero-seccion">
+                CONCURSO DE ANIMACIÓN
+            </span>
+            <h1>¡El pantano cobra vida!</h1>
+            <p>
+                Del primer tornillo al último rugido. 
+                Cuatro participantes compiten por representar 
+                la mejor línea de producción.
+            </p>
+        </div>
+    </section>
+
+    <!-- Sección de los participantes -->
+    <section class="contenedor concurso">
+        <!-- Presentación del concurso -->
+        <div class="concurso-titulo">
+            <span class="numero-seccion">LOS PARTICIPANTES</span>
+            <h2>Nuestros candidatos</h2>
+            <p>
+                Cada integrante del equipo presenta su propia
+                animación para el concurso de Lenguaje de Marcas.
+            </p>
+        </div>
+
+        <!-- Contenedor de los cuatro participantes -->
+        <div class="participantes">
+            <!-- Animación de Erik -->
+            <article class="participante">
+                <span class="numero-seccion">PARTICIPANTE 01</span>
+                <h2>Erik</h2>
+                <!-- Escenario de la animación -->
+                <div class="espacio-animacion" id="animacion-erik">
+                    <canvas id="canvas-erik" width="1120" height="270">
+                    </canvas>
+                </div>
+                <p>Proceso de creacion del coche hecho animación.</p>
+            </article>
+
+            <!-- Animación de Valentina -->
+            <article class="participante">
+                <span class="numero-seccion">PARTICIPANTE 02</span>
+                <h2>Valentina</h2>
+                <!-- Animación de Valentina -->
+                <div class="espacio-animacion" id="animacion-valentina">
+                    <!-- Contenedor general de la fábrica -->
+                    <div class="fabrica-valentina" id="fabrica-valentina">
+                        <!-- Escenario del montaje -->
+                        <div class="montaje-valentina">
+                            <!-- Chasis -->
+                            <img src="img/chasis.png"
+                                class="chasis-valentina"
+                                alt="Chasis">
+                            <!-- Ruedas -->
+                            <img src="img/ruedas.png"
+                                class="ruedas-valentina"
+                                alt="Ruedas">
+                            <!-- Carrocería -->
+                            <img src="img/carroceria.png"
+                                class="carroceria-valentina"
+                                alt="Carrocería">
+                        </div>
+                        <!-- Mensaje final -->
+                        <p class="mensaje-valentina" id="mensaje-valentina">
+                            Pulsa el botón para comenzar
+                        </p>
+                        <!-- Botón para avanzar en la producción -->
+                        <button class="boton-produccion"
+                                onclick="siguienteFaseValentina()"
+                                type="button">
+                            Siguiente fase
+                        </button>
+                    </div>
+                </div>
+                <p>Idea de como es el montaje del coche.</p>
+            </article>
+
+            <!-- Animación de Ibon -->
+            <article class="participante">
+                <span class="numero-seccion">PARTICIPANTE 03</span>
+                <h2>Ibon</h2>
+                <!-- Escenario de la animación -->
+                <div class="espacio-animacion" id="animacion-ibon">
+                    <canvas id="canvas-ibon" width="600" height="200">
+                    </canvas>
+                </div>
+                <p>Un coche en movimiento ¡Que guay!</p>
+            </article>
+
+            <!-- Animación de Oier -->
+            <article class="participante">
+                <span class="numero-seccion">PARTICIPANTE 04</span>
+                <h2>Oier</h2>
+                <!-- Escenario de la animación -->
+                <div class="espacio-animacion" id="animacion-oier">
+                    <canvas id="canvas-oier" width="800" height="400"></canvas>
+                    <!-- Botón para reiniciar la animación -->
+                    <button class="boton-produccion"
+                            onclick="reiniciarOier()"
+                            type="button">
+                        Reiniciar
+                    </button>
+                </div>
+                <p>Un coche saltando, vaya por Dios.</p>
+            </article>
+        </div>
+
+        <!-- Sección del ganador del concurso -->
+        <section class="ganador">
+            <span class="numero-seccion">
+                EL VEREDICTO DEL PANTANO
+            </span>
+            <h2>Y el ganador es...</h2>
+            <h3>Valentina</h3>
+            <!-- Espacio para la animación ganadora -->
+            <div class="espacio-ganador" id="animacion-ganadora">
+                <!-- Contenedor de la fábrica -->
+                <div class="fabrica-valentina" id="fabrica-ganadora">
+                    <h4>Fabricación del Lamborghini</h4>
+                    <!-- Escenario del montaje -->
+                    <div class="montaje-valentina">
+                        <!-- Chasis -->
+                        <img src="img/chasis.png"
+                            class="chasis-valentina"
+                            alt="Chasis">
+                        <!-- Ruedas -->
+                        <img src="img/ruedas.png"
+                            class="ruedas-valentina"
+                            alt="Ruedas">
+                        <!-- Carrocería -->
+                        <img src="img/carroceria.png"
+                            class="carroceria-valentina"
+                            alt="Carrocería">
+                    </div>
+                    <!-- Mensaje de la fase actual -->
+                    <p class="mensaje-valentina">
+                        Pulsa el botón para comenzar
+                    </p>
+                    <!-- Botón para avanzar -->
+                    <button class="boton-produccion"
+                            onclick="siguienteFaseValentina('fabrica-ganadora')"
+                            type="button">
+                        Siguiente fase
+                    </button>
+                </div>
+            </div>
+            <p class="concurso-frase">
+                La mejor línea de producción del pantano.
+            </p>
+        </section>
+    </main>
+
+    <!-- Pie de página, datos provisionales de contacto -->
+    <footer class="footer" id="contacto">
+        <div class="contenedor footer-contenido">
+            <div>
+                <a class="logo logo-footer" href="index.html">Sherk Factory</a>
+                <p>La mejor gestión del pantano.</p>
+            </div>
+            <div>
+                <h2>Contacto</h2>
+                <p>Correo: sherkfactory@ogre.com</p>
+                <p>Teléfono: 943 123 456</p>
+            </div>
+            <div>
+                <h2>Explora</h2>
+                <a href="modelos.html">Modelos de coches</a>
+                <a href="produccion.html">Línea de producción</a>
+                <a href="concurso.html">Concurso de animación</a>
+            </div>
+        </div>
+        <div class="contenedor footer-final">© 2026 SherkFactory - Reto 3</div>
+    </footer>
+<script src="animacion.js"></script>
+</body>
+</html>
