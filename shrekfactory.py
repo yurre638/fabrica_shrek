@@ -241,7 +241,50 @@ def fn_filas_inventario_lst(datos_dict):
 #PIEZAS Y CALIDAD
 
 def fn_registrar_unidad(datos_dict, dni_str):
-    pass
+    """Registra una unidad de pieza con fecha, hora y operario.
+
+        Args:
+            datos_dict (dict): Datos del programa.
+            dni_str (str): DNI del operario.
+
+        Returns:
+            None
+
+        Raises:
+            ValueError: Si el codigo ya existe o la pieza no es valida.
+        """
+    codigo_str = fn_pedir_texto_str("Codigo de marcaje: ").upper()
+    if codigo_str in datos_dict["unidades"]:
+            raise ValueError("Ese codigo ya esta registrado")
+
+    id_estacion_str = fn_elegir_estacion_str(datos_dict)
+    estacion_dict = datos_dict["estaciones"][id_estacion_str]
+    if estacion_dict["estado_estacion"] == ESTADOS_tpl[2]:
+            raise ValueError("La estacion esta fuera de linea")
+    if not estacion_dict["piezas"]:
+            raise ValueError("En esta estacion no se montan piezas")
+
+    for id_pieza_str in estacion_dict["piezas"]:
+            print(id_pieza_str "." datos_dict['piezas'][id_pieza_str]['nombre'])
+    id_pieza_str = fn_pedir_texto_str("Id de la pieza: ")
+    if id_pieza_str not in estacion_dict["piezas"]:
+            raise ValueError("Esa pieza no se monta en esta estacion")
+    pieza_dict = datos_dict["piezas"][id_pieza_str]
+    if pieza_dict["cantidad_disponible"] == 0:
+            raise ValueError("No quedan unidades de esa pieza en el inventario")
+
+    bastidor_str = fn_pedir_texto_str("Nº de bastidor del vehiculo: ").upper()
+    if bastidor_str not in datos_dict["vehiculos"]:
+            raise ValueError("El vehiculo no existe")
+
+    pieza_dict["cantidad_disponible"] -= 1
+    datos_dict["unidades"][codigo_str] = {
+            "id_pieza": id_pieza_str,
+            "id_estacion": id_estacion_str,
+            "num_bastidor": bastidor_str,
+            "dni_operario": dni_str,
+            "fecha_hora": fn_ahora_str(),
+        }
 
 
 def fn_control_calidad(datos_dict, dni_str):
