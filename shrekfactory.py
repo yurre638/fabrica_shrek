@@ -362,17 +362,81 @@ def fn_consultar_unidades(datos_dict):
 
 
 def fn_modificar_unidad(datos_dict):
-    pass
+    """Corrige los datos de una unidad.
+
+    Args:
+        datos_dict (dict): Datos del programa.
+
+    Returns:
+        None
+
+    Raises:
+        ValueError: Si la unidad no existe.
+    """
+    codigo_str = fn_pedir_texto_str("Codigo de marcaje: ").upper()
+    if codigo_str not in datos_dict["unidades"]:
+        raise ValueError("Esa unidad no esta registrada")
+    unidad_dict = datos_dict["unidades"][codigo_str]
+
+    print("1. Corregir la pieza")
+    print("2. Corregir el vehiculo")
+    opcion_str = fn_pedir_texto_str("Que quieres corregir? ")
+    match opcion_str:
+        case "1":
+            validas_lst = datos_dict["estaciones"][unidad_dict["id_estacion"]]["piezas"]
+            print("Piezas posibles:", ", ".join(validas_lst))
+            nueva_str = fn_pedir_texto_str("Id de la pieza correcta: ")
+            if nueva_str not in validas_lst:
+                raise ValueError("Esa pieza no se monta en la estacion de la unidad")
+            unidad_dict["id_pieza"] = nueva_str
+        case "2":
+            nuevo_str = fn_pedir_texto_str("Numero de bastidor correcto: ").upper()
+            if nuevo_str not in datos_dict["vehiculos"]:
+                raise ValueError("El vehiculo no existe")
+            unidad_dict["num_bastidor"] = nuevo_str
+        case _:
+            raise ValueError("Opcion no valida")
+    fn_guardar(datos_dict)
+    print("Unidad corregida")
 
 
-#INVENTARIO
+# ---------- Inventario ----------
 
 def fn_mostrar_inventario(datos_dict):
-    pass
+    """Muestra las existencias y avisa de los pedidos.
+
+    Args:
+        datos_dict (dict): Datos del programa.
+
+    Returns:
+        None
+    """
+    cabecera_lst = ["Id", "Pieza", "Disponibles", "Defectuosas", "Minimo", "Aviso"]
+    print(tabulate(fn_filas_inventario_lst(datos_dict), headers=cabecera_lst, tablefmt="grid"))
 
 
 def fn_entrada_piezas(datos_dict):
-    pass
+    """Suma al inventario las piezas recibidas.
+
+    Args:
+        datos_dict (dict): Datos del programa.
+
+    Returns:
+        None
+
+    Raises:
+        ValueError: Si la pieza no existe o la cantidad no es positiva.
+    """
+    fn_mostrar_inventario(datos_dict)
+    id_pieza_str = fn_pedir_texto_str("Id de la pieza: ")
+    if id_pieza_str not in datos_dict["piezas"]:
+        raise ValueError("Esa pieza no existe")
+    cantidad_float = fn_pedir_numero_float("Cantidad recibida: ")
+    if cantidad_float <= 0 or not cantidad_float.is_integer():
+        raise ValueError("La cantidad debe ser un numero entero positivo")
+    datos_dict["piezas"][id_pieza_str]["cantidad_disponible"] += int(cantidad_float)
+    fn_guardar(datos_dict)
+    print("Entrada registrada")
 
 
 #ESTACIONES
