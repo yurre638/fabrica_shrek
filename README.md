@@ -1,6 +1,6 @@
 # ShrekFactory
 
-Programa de consola para la captación de datos en planta de una fábrica de automoción. Proyecto del Reto 3 de Kbyte SL (Grupo Shrek: Erik Alzas, Valentina Álvarez, Ibon Guzmán y Oier Yurre).
+Programa de consola para la captación de datos en planta de una fábrica de automoción. Proyecto del Reto 3 de ShrekFactory (Grupo Shrek: Erik Alzas, Valentina Álvarez, Ibon Guzmán y Oier Yurre).
 
 Permite:
 
@@ -21,8 +21,8 @@ Permite:
 Abre una terminal (CMD o PowerShell en Windows) y ejecuta:
 
 ```
-git clone https://github.com/TU_USUARIO/shrekfactory.git
-cd shrekfactory
+git clone https://github.com/yurre638/fabrica_shrek.git
+cd fabrica_shrek
 ```
 
 ### 1. Crear el entorno virtual
