@@ -1466,6 +1466,76 @@ a:focus {
     font-style: italic;
 }
 
+/* Espacio del formulario de satisfacción */
+.formulario-feedback {
+    width: 65%;
+    margin: 20px auto;
+}
+
+/* Títulos de cada grupo de preguntas */
+.formulario-feedback h3 {
+    color: #173a2c;
+    background-color: #dcebe0;
+    width: 60%;
+    padding: 8px;
+    margin: 25px auto;
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* Texto de las preguntas */
+.formulario-feedback label {
+    display: block;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+/* Campos donde se escriben o eligen las respuestas */
+.formulario-feedback input,
+.formulario-feedback textarea,
+.formulario-feedback select {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    font: inherit;
+    background-color: #ffffff;
+    color: #24352b;
+}
+
+/* Botón de envío */
+.formulario-feedback button {
+    background-color: #173a2c;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 14px 22px;
+    margin-top: 22px;
+    cursor: pointer;
+}
+
+/* Cambiamos el color del botón al pasar el ratón */
+.formulario-feedback button:hover {
+    background-color: #367453;
+}
+
+/* Mensaje de confirmación */
+#mensaje-feedback {
+    color: #367453;
+    font-weight: bold;
+}
+
+/* Aviso de que es un formulario de prueba */
+.formulario-feedback .aviso-feedback {
+    font-size: 13px;
+}
+
 /* FORMULARIO DE CONTACTO */
 /* Contenedor general del formulario */
 .contacto {
@@ -1533,9 +1603,6 @@ a:focus {
     font-size: 14px;
 }
 
-#traduccion {
-    margin-top: 0px;
-}
 
 /* FASES DE LA PRODUCCIÓN - Valentina Animación*/
 /* Primera fase: entra el chasis */
@@ -1568,7 +1635,6 @@ a:focus {
 /* DISEÑO RESPONSIVE */
 /* Adaptamos el diseño a pantallas de 760 px o menos */
 @media (max-width: 760px) {
-
 
     /* Colocamos el logo encima del menú */
     .cabecera {
@@ -1694,6 +1760,14 @@ a:focus {
     .modelo-info {
         padding: 20px;
     }
+
+    
+    /* Adaptamos los campos del formulario a dispositivos móviles */
+        .formulario-feedback input,
+        .formulario-feedback textarea,
+        .formulario-feedback select {
+            width: 100%;
+        }
 
     /* Adaptación de la sección humor a móviles */
     .faq-humor {
