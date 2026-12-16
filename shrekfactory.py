@@ -168,12 +168,12 @@ def fn_guardar(datos_dict):
 def fn_pedir_texto_str(mensaje_str):
     """Pide un texto que no este vacio.
     
-        Args:
-            mensaje_str (str): Texto que se muestra al usuario.
+    Args:
+        mensaje_str (str): Texto que se muestra al usuario.
     
-        Returns:
-            str: Texto escrito por el usuario.
-        """
+    Returns:
+        str: Texto escrito por el usuario.
+    """
     while True:
         texto_str = input(mensaje_str).strip()
         if texto_str != "":
@@ -184,15 +184,15 @@ def fn_pedir_texto_str(mensaje_str):
 def fn_pedir_numero_float(mensaje_str):
     """Pide un número.
 
-        Args:
-            mensaje_str (str): Texto que se muestra al usuario.
+    Args:
+        mensaje_str (str): Texto que se muestra al usuario.
 
-        Returns:
-            float: Número escrito por el usuario.
+    Returns:
+        float: Número escrito por el usuario.
 
-        Raises:
-            ValueError: Si lo escrito no es un número.
-        """
+    Raises:
+        ValueError: Si lo escrito no es un número.
+     """
     texto_str = fn_pedir_texto_str(mensaje_str).replace(",", ".")
     try:
         return float(texto_str)
@@ -203,9 +203,9 @@ def fn_pedir_numero_float(mensaje_str):
 def fn_ahora_str():
     """Obtiene la fecha y la hora actuales.
     
-        Returns:
-            str: Fecha y hora con el formato AAAA-MM-DD HH:MM:SS.
-        """
+    Returns:
+        str: Fecha y hora con el formato AAAA-MM-DD HH:MM:SS.
+    """
     #el datetime.now() calcula la hora actual y el metodo .strftime() lo pasa a string
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -230,15 +230,15 @@ def fn_identificar_operario_str(datos_dict):
 def fn_elegir_estacion_str(datos_dict):
     """Muestra las estaciones y pide una.
 
-        Args:
-            datos_dict (dict): Datos del programa.
+    Args:
+        datos_dict (dict): Datos del programa.
 
-        Returns:
-            str: Id de la estacion elegida.
+    Returns:
+        str: Id de la estacion elegida.
 
-        Raises:
-            ValueError: Si la estacion no existe.
-        """
+    Raises:
+        ValueError: Si la estacion no existe.
+    """
     filas_lst = []
     for id_estacion_str, estacion_dict in datos_dict["estaciones"].items():
         filas_lst.append([id_estacion_str, estacion_dict["nombre"], estacion_dict["estado_estacion"]])
@@ -294,16 +294,16 @@ def fn_filas_inventario_lst(datos_dict):
 def fn_registrar_unidad(datos_dict, dni_str):
     """Registra una unidad de pieza con fecha, hora y operario.
 
-        Args:
-            datos_dict (dict): Datos del programa.
-            dni_str (str): DNI del operario.
+    Args:
+        datos_dict (dict): Datos del programa.
+        dni_str (str): DNI del operario.
 
-        Returns:
-            None
+    Returns:
+        None
 
-        Raises:
-            ValueError: Si el codigo ya existe o la pieza no es valida.
-        """
+    Raises:
+        ValueError: Si el codigo ya existe o la pieza no es valida.
+    """
     codigo_str = fn_pedir_texto_str("Codigo de marcaje: ").upper()
     if codigo_str in datos_dict["unidades"]:
             raise ValueError("Ese codigo ya esta registrado")
@@ -341,16 +341,16 @@ def fn_registrar_unidad(datos_dict, dni_str):
 def fn_control_calidad(datos_dict, dni_str):
     """Anota una medida y si la unidad es apta.
 
-        Args:
-            datos_dict (dict): Datos del programa.
-            dni_str (str): DNI del operario.
+    Args:
+        datos_dict (dict): Datos del programa.
+        dni_str (str): DNI del operario.
 
-        Returns:
-            None
+    Returns:
+        None
 
-        Raises:
-            ValueError: Si la unidad no existe.
-        """
+    Raises:
+        ValueError: Si la unidad no existe.
+    """
     codigo_str = fn_pedir_texto_str("Codigo de marcaje: ").upper()
     if codigo_str not in datos_dict["unidades"]:
             raise ValueError("Esa unidad no está registrada")
@@ -380,12 +380,12 @@ def fn_control_calidad(datos_dict, dni_str):
 def fn_consultar_unidades(datos_dict):
     """Muestra las unidades y su estado de calidad.
 
-        Args:
-            datos_dict (dict): Datos del programa.
+    Args:
+        datos_dict (dict): Datos del programa.
 
-        Returns:
-            None
-        """
+    Returns:
+        None
+    """
     if not datos_dict["unidades"]:
             print("Todavía no hay unidades registradas")
             return
@@ -493,14 +493,14 @@ def fn_entrada_piezas(datos_dict):
 def fn_ver_ficha_estacion(datos_dict):
     """Muestra las instrucciones y piezas de una estación.
     
-        Args:
-            datos_dict (dict): Datos del programa.
+    Args:
+        datos_dict (dict): Datos del programa.
     
-        Returns:
-            None
+    Returns:
+        None
     
-        Raises:
-            ValueError: Si la estación no existe.
+    Raises:
+        ValueError: Si la estación no existe.
     """
     id_estacion_str = fn_elegir_estacion_str(datos_dict)
     estacion_dict = datos_dict["estaciones"][id_estacion_str]
