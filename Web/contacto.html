@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factory | Contacto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="contenedor cabecera">
+            <nav class="navegacion" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="modelos.html">Modelos</a>
+                <a href="concurso.html">Producción</a>
+                <a href="innovacion.html">Innovación</a>
+                <a href= "FAQ.html" class="activo" aria-current="page">FAQ</a>
+                <a href="ia.html">¿IA?</a>
+            </nav>
+            <!-- Logo de la empresa -->
+            <a class="logo" href="index.html" aria-label="Sherk Factory, inicio">
+                <span>Sherk Factory<span class="logo-punto">.</span></span>
+            </a>
+        </div>
+    </header>
+    <main>
+    <!-- Banner de contacto -->
+    <section class="banner-faq">
+        <div class="contenedor">
+            <h1>Contact us | Contacto</h1>
+            <p>
+                Our customer service speaks English, Spanish and a little bit of Ogre.
+            </p>
+            <p>
+                Nuestro servicio de atención al cliente habla inglés, español y un poquito de ogro.
+            </p>
+        </div>
+    </section>
+    <!-- Formulario de contacto -->
+    <section class="contenedor contacto">
+        <form class="formulario-contacto"
+              onsubmit="enviarFormulario(event)">
+            <!-- Nombre del cliente -->
+            <label for="nombre">Full name | Nombre Completo</label>
+            <input type="text" id="nombre" name="nombre"
+                   placeholder="Enter your name" required>
+            <!-- Correo electrónico -->
+            <label for="correo">Email address | Correo electrónico</label>
+            <input type="email" id="correo" name="correo"
+                   placeholder="Enter your email" required>
+            <!-- Mensaje del cliente -->
+            <label for="mensaje">Message | Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5"
+                      placeholder="How can we help you?"
+                      required></textarea>
+            <!-- Botón de envío -->
+            <button type="submit" class="boton-formulario">
+                Send message | Enviar mensaje
+            </button>
+            <p id="confirmacion" role="status"></p>
+        </form>
+    </section>
+    </main>
+    <footer class="footer" id="contacto">
+        <div class="contenedor footer-contenido">
+            <div>
+                <a class="logo logo-footer" href="index.html">Sherk Factory</a>
+                <p>La mejor gestión del pantano.</p>
+            </div>
+            <div>
+                <h2>Contacto</h2>
+                <p>Correo: sherkfactory@ogre.com</p>
+                <p>Teléfono: 943 123 456</p>
+            </div>
+            <div>
+                <h2>Explora</h2>
+                <a href="modelos.html">Modelos de coches</a>
+                <a href="produccion.html">Línea de producción</a>
+                <a href="concurso.html">Concurso de animación</a>
+            </div>
+        </div>
+        <div class="contenedor footer-final">© 2026 SherkFactory - Reto 3</div>
+    </footer>
+    <script src="contacto.js"></script>
+</body>
+</html>

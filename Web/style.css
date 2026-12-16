@@ -1,5 +1,4 @@
 /* ESTILOS GENERALES */
-
 /* Incluimos el padding y el borde en el tamaño de los elementos */
 * {
     box-sizing: border-box;
@@ -41,7 +40,6 @@ a:focus {
 
 
 /* HEADER Y NAVEGACIÓN  */
-
 /* Fondo y borde de la cabecera */
 .header {
     background-color: #ffffff;
@@ -1466,6 +1464,77 @@ a:focus {
     color: #367453;
     text-align: center;
     font-style: italic;
+}
+
+/* FORMULARIO DE CONTACTO */
+/* Contenedor general del formulario */
+.contacto {
+    max-width: 600px;
+    padding: 40px 0 60px;
+}
+
+/* Diseño del formulario */
+.formulario-contacto {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    padding: 30px;
+    border: 1px solid #dddddd;
+    border-top: 3px solid #367453;
+    border-radius: 4px;
+}
+
+.banner-faq p {
+    color: #24352b;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Títulos de los campos */
+.formulario-contacto label {
+    color: #173a2c;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Campos del formulario */
+.formulario-contacto input,
+.formulario-contacto textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+/* Botón de envío */
+.boton-formulario {
+    background-color: #173a2c;
+    color: #ffffff;
+    padding: 14px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Cambiamos el color al pasar el ratón */
+.boton-formulario:hover {
+    background-color: #367453;
+}
+
+/* Mensaje de confirmación */
+#confirmacion {
+    color: #367453;
+    text-align: center;
+    font-size: 14px;
+}
+
+#traduccion {
+    margin-top: 0px;
 }
 
 /* FASES DE LA PRODUCCIÓN - Valentina Animación*/
