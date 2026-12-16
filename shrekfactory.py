@@ -8,7 +8,7 @@ ARCHIVO_str = "datos.json"
 ESTADOS_tpl = ("operativa", "precaria", "fuera de línea")
 
 
-#DATOS
+# Datos
 def fn_datos_iniciales_dict():
     """Crea los datos de ejemplo del programa.
 
@@ -111,8 +111,7 @@ def fn_guardar(datos_dict):
         json.dump(datos_dict, archivo, indent=4, ensure_ascii=False)
 
 
-#FUNCIONES DE APOYOO
-
+# Funciones de Apoyo
 def fn_pedir_texto_str(mensaje_str):
     """Pide un texto que no este vacio.
     
@@ -238,8 +237,7 @@ def fn_filas_inventario_lst(datos_dict):
     return filas_lst
 
 
-#PIEZAS Y CALIDAD
-
+# Piezas y Calidad
 def fn_registrar_unidad(datos_dict, dni_str):
     """Registra una unidad de pieza con fecha, hora y operario.
 
@@ -400,8 +398,7 @@ def fn_modificar_unidad(datos_dict):
     print("Unidad corregida")
 
 
-# ---------- Inventario ----------
-
+# Inventario
 def fn_mostrar_inventario(datos_dict):
     """Muestra las existencias y avisa de los pedidos.
 
@@ -439,28 +436,127 @@ def fn_entrada_piezas(datos_dict):
     print("Entrada registrada")
 
 
-#ESTACIONES
-
+# Estaciones
 def fn_ver_ficha_estacion(datos_dict):
-    pass
+    """Muestra las instrucciones y piezas de una estación.
+    
+        Args:
+            datos_dict (dict): Datos del programa.
+    
+        Returns:
+            None
+    
+        Raises:
+            ValueError: Si la estación no existe.
+    """
+    id_estacion_str = fn_elegir_estacion_str(datos_dict)
+    estacion_dict = datos_dict["estaciones"][id_estacion_str]
+    print(f"\n{estacion_dict['nombre']} (estado: {estacion_dict['estado_estacion']})")
+    print(f"Instrucciones: {estacion_dict['instrucciones']}")
+    
+    piezas_lst = []
+    for id_pieza_str in estacion_dict["piezas"]:
+        piezas_lst.append(datos_dict["piezas"][id_pieza_str]["nombre"])
+    print("Piezas:", ", ".join(piezas_lst) if piezas_lst else "ninguna")
+    
+    operarios_lst = []
+    for trabajador_dict in datos_dict["trabajadores"].values():
+        if trabajador_dict["id_estacion"] == id_estacion_str:
+            operarios_lst.append(trabajador_dict["nombre"])
+    print("Operarios:", ", ".join(operarios_lst) if operarios_lst else "ninguno")
 
 
 def fn_cambiar_estado(datos_dict, dni_str):
-    pass
+    """Cambia el estado de una estacion y lo anota.
 
+    Args:
+        datos_dict (dict): Datos del programa.
+        dni_str (str): DNI del operario.
 
-# 
+    Returns:
+        None
+
+    Raises:
+        ValueError: Si la estacion o el estado no son válidos.
+    """
+    id_estacion_str = fn_elegir_estacion_str(datos_dict)
+    for numero_int, estado_str in enumerate(ESTADOS_tpl, start=1):
+        print(f"  {numero_int}. {estado_str}")
+    opcion_str = fn_pedir_texto_str("Nuevo estado: ")
+    if opcion_str not in ("1", "2", "3"):
+        raise ValueError("Estado no válido")
+    nuevo_str = ESTADOS_tpl[int(opcion_str) - 1]
+
+    datos_dict["estaciones"][id_estacion_str]["estado_estacion"] = nuevo_str
+    datos_dict["historial"].append({
+        "id_estacion": id_estacion_str,
+        "estado": nuevo_str,
+        "dni_operario": dni_str,
+        "fecha_hora": fn_ahora_str(),
+    })
+    fn_guardar(datos_dict)
+    print("Estado actualizado")
+
 
 def fn_exportar_informe(datos_dict):
-    pass
+    """Genera un informe en un archivo .txt.
+    
+    Args:
+        datos_dict (dict): Datos del programa.
+    
+    Returns:
+        None
+    """
+    nombre_archivo_str = "informe_" + datetime.now().strftime("%Y%m%d_%H%M%S") + ".txt"
+    filas_estaciones_lst = []
+    for id_estacion_str, estacion_dict in datos_dict["estaciones"].items():
+        filas_estaciones_lst.append([id_estacion_str, estacion_dict["nombre"], estacion_dict["estado_estacion"]])
+    cabecera_lst = ["Id", "Pieza", "Disponibles", "Defectuosas", "Minimo", "Aviso"]
+    
+    with open(nombre_archivo_str, "w", encoding="utf-8") as archivo:
+        archivo.write("INFORME DE PRODUCCION - SHREKFACTORY\n")
+        archivo.write(f"Fecha: {fn_ahora_str()}\n\n")
+        archivo.write("INVENTARIO\n")
+        archivo.write(tabulate(fn_filas_inventario_lst(datos_dict), headers=cabecera_lst) + "\n\n")
+        archivo.write("ESTACIONES\n")
+        archivo.write(tabulate(filas_estaciones_lst, headers=["Id", "Estacion", "Estado"]) + "\n\n")
+        archivo.write(f"Unidades registradas: {len(datos_dict['unidades'])}\n")
+        archivo.write(f"Unidades defectuosas: {len(fn_unidades_defectuosas_set(datos_dict))}\n")
+    print(f"Informe creado: {nombre_archivo_str}")
 
 
 def fn_jugar(datos_dict):
-    pass
+    """Juego de preguntas sobre normativa laboral con nota final.
+
+    Args:
+        datos_dict (dict): Datos del programa.
+
+    Returns:
+        None
+    """
+    preguntas_lst = datos_dict["preguntas"]
+    if not preguntas_lst:
+        print("No hay preguntas disponibles")
+        return
+
+    aciertos_int = 0
+    for numero_int, pregunta_dict in enumerate(preguntas_lst, start=1):
+        print(f"\nPregunta {numero_int}/{len(preguntas_lst)}: {pregunta_dict['pregunta']}")
+        for posicion_int, opcion_str in enumerate(pregunta_dict["opciones"], start=1):
+            print(f"  {posicion_int}. {opcion_str}")
+        respuesta_str = fn_pedir_texto_str("Tu respuesta: ")
+        if respuesta_str == str(pregunta_dict["correcta"]):
+            aciertos_int += 1
+            print("¡Correcto!")
+        else:
+            print("Incorrecto.")
+        print(pregunta_dict["explicacion"])
+
+    nota_float = round(aciertos_int / len(preguntas_lst) * 10, 1)
+    print(f"\nHas acertado {aciertos_int} de {len(preguntas_lst)}. Nota: {nota_float}/10")
 
 
-#principal
-
+# Principal
 def fn_mostrar_menu():
     """Muestra el menú principal.
 
